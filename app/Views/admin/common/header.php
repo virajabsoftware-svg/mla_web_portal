@@ -52,6 +52,14 @@
                             'tooltip' => 'MLA Management',
                             'segments' => ['mla-management', 'mla']
                         ],
+
+                        'opposition-management' => [
+                          'url' => base_url('admin/opposition-management'),
+                           'icon' => 'fa fa-users',
+                            'label' => 'Opposition MLA Management',
+                              'tooltip' => 'Opposition MLA Management',
+                          'segments' => ['opposition-management', 'opposition']
+                             ],
                        
                         'complaint-management' => [
                             'url' => base_url('admin/complaint-management'),
@@ -184,9 +192,9 @@
                                         </div>
                                     </li>
                                     <!-- Premium Notification Bell -->
-                                    <li><a href="<?=base_url('notification-center') ?>" class="notif-gold-luxury"><i
+                                    <!-- <li><a href="<?=base_url('notification-center') ?>" class="notif-gold-luxury"><i
                                                 class="fa fa-bell-o"></i><span
-                                                class="notif-badge-premium">2</span></a></li>
+                                                class="notif-badge-premium">2</span></a></li> -->
                                 </ul>
                                 <ul class="user_profile_dd">
                                     <li>

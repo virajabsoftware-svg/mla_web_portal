@@ -979,14 +979,14 @@
                     <!-- Hero Section -->
                     <div class="text-center mb-4">
                         <span class="badge badge-cream-gold px-4 py-2 rounded-pill"><i class="fas fa-chart-line me-2"></i> LEGISLATIVE PERFORMANCE INDEX</span>
-                        <h1 class="display-5 fw-bold mt-3 gold-gradient-text"><i class="fas fa-landmark me-3"></i> Top 3 Most Ranking MLAs</h1>
+                        <h1 class="display-5 fw-bold mt-3 gold-gradient-text"><i class="fas fa-landmark me-3"></i> MLA Management</h1>
                         <div class="gold-divider"></div>
                         <p class="text-muted mt-2" style="color:#9b7c54 !important;">Tracking excellence in governance & development</p>
                     </div>
                     <div id="topMlaSection" class="row g-4 mb-5">
                         <!-- STATIC TOP 3 MLA CARDS - with only View button -->
-                        <div class="col-lg-4 col-md-6 mb-4">
-                            <div class="mla-card party-themed" style="--party-primary:#FF8C00; --party-lightbg:#FFF8E1; border-top: 5px solid #FF8C00;">
+                        <!-- <div class="col-lg-4 col-md-6 mb-4"> -->
+                            <!-- <div class="mla-card party-themed" style="--party-primary:#FF8C00; --party-lightbg:#FFF8E1; border-top: 5px solid #FF8C00;">
                                 <div class="mla-card-header" style="background: #FFF8E1;">
                                     <div class="badge-circle party-logo-badge">
                                         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9qj-N8C5e58x8NOhIvOkNFALgk86OS3yqWmnWiVJbww&s=10" alt="Shiv Sena (ES)" onerror="this.src='assets/party/default.png'">
@@ -1014,9 +1014,9 @@
                                         <button class="btn-premium gold" data-bs-toggle="modal" data-bs-target="#viewMlaModal1"><i class="fas fa-eye"></i> View</button>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-6 mb-4">
+                            </div> -->
+                        <!-- </div> -->
+                        <!-- <div class="col-lg-4 col-md-6 mb-4">
                             <div class="mla-card party-themed" style="--party-primary:#FF6B00; --party-lightbg:#FFF4E8; border-top: 5px solid #FF6B00;">
                                 <div class="mla-card-header" style="background: #FFF4E8;">
                                     <div class="badge-circle party-logo-badge">
@@ -1046,8 +1046,8 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4 col-md-6 mb-4">
+                        </div> -->
+                        <!-- <div class="col-lg-4 col-md-6 mb-4">
                             <div class="mla-card party-themed" style="--party-primary:#FF6B00; --party-lightbg:#FFF4E8; border-top: 5px solid #FF6B00;">
                                 <div class="mla-card-header" style="background: #FFF4E8;">
                                     <div class="badge-circle party-logo-badge">
@@ -1077,7 +1077,7 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
 
                     <?php if (session()->getFlashdata('success')): ?>

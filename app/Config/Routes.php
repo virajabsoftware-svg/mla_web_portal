@@ -438,6 +438,44 @@ $routes->post('survey-management/delete-question/(:num)', 'SurveyManagement::del
     }
 );
 
+// ==========================================
+// OPPOSITION MLA MANAGEMENT ROUTES
+// ==========================================
+
+$routes->get(
+    'admin/opposition-management',
+    'Admin\OppositionManagement::index'
+);
+
+$routes->post(
+    'admin/opposition-management/save',
+    'Admin\OppositionManagement::save'
+);
+
+$routes->get(
+    'admin/opposition-management/get/(:num)',
+    'Admin\OppositionManagement::get/$1'
+);
+
+$routes->post(
+    'admin/opposition-management/update',
+    'Admin\OppositionManagement::update'
+);
+
+$routes->get(
+    'admin/opposition-management/delete/(:num)',
+    'Admin\OppositionManagement::delete/$1'
+);
+
+$routes->post(
+    'admin/opposition-management/delete/(:num)',
+    'Admin\OppositionManagement::delete/$1'
+);
+
+$routes->get(
+    'admin/opposition-management/constituencies/(:num)',
+    'Admin\OppositionManagement::getConstituencies/$1'
+);
 
 // =====================================================
 // USER AUTH / REGISTRATION - PUBLIC
