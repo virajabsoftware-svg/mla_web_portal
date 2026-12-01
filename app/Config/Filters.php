@@ -43,6 +43,7 @@ class Filters extends BaseFilters
         //API Token Authentication
         'apiToken' => \App\Filters\ApiTokenFilter::class,
         'mlaToken' => \App\Filters\MlaToken::class,
+        'oppToken' => \App\Filters\OppositionLeaderToken::class,
     ];
 
 

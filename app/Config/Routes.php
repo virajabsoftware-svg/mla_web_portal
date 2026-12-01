@@ -981,6 +981,27 @@ $routes->post(
     'Api\MlaRatingSubmissionApi::saveRatingSubmission'
 );
 
+//=====================================================
+// oppoation leaders api
+// =====================================================
+$routes->post(
+    'api/opposition-leader/register',
+    'Api\OppositionLeader\Auth::oppositionLeaderRegister'
+);
+
+$routes->post(
+    'api/opposition-leader/login',
+    'Api\OppositionLeader\Auth::login'
+);
+
+$routes->group('api/opposition-leader', ['filter' => 'oppToken'], function ($routes) {
+
+    $routes->put('update_profile', 'Api\OppositionLeader\Auth::updateProfile');
+    $routes->post('profile-photo', 'Api\OppositionLeader\Auth::leaderProfilePhoto');
+    $routes->post('change-password','Api\OppositionLeader\Auth::changePassword');
+    $routes->post('update-fcm-token','Api\OppositionLeader\Auth::updateFcmToken');
+});
+
 // =====================================================
 // 404 OVERRIDE
 // =====================================================
