@@ -997,9 +997,25 @@ $routes->post(
 $routes->group('api/opposition-leader', ['filter' => 'oppToken'], function ($routes) {
 
     $routes->put('update_profile', 'Api\OppositionLeader\Auth::updateProfile');
+    
     $routes->post('profile-photo', 'Api\OppositionLeader\Auth::leaderProfilePhoto');
+
     $routes->post('change-password','Api\OppositionLeader\Auth::changePassword');
+
     $routes->post('update-fcm-token','Api\OppositionLeader\Auth::updateFcmToken');
+
+    $routes->post('development-work/add', 'Api\OppositionLeader\DevelopmentWorks::addDevelopmentWork');
+
+    $routes->get('development-work-list', 'Api\OppositionLeader\DevelopmentWorks::developmentWorkList');
+
+    $routes->put(
+    'development-work/update/(:num)',
+    'Api\OppositionLeader\DevelopmentWorks::updateDevelopmentWork/$1');
+
+    $routes->post(
+    'development-work/upload-images',
+    'Api\OppositionLeader\DevelopmentWorks::uploadImages'
+);
 });
 
 // =====================================================

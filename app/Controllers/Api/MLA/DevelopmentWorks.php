@@ -87,6 +87,8 @@ class DevelopmentWorks extends BaseController
 
     $insertData = [
     'mla_id'                     => $mla['id'],
+    'created_by_type'            => 'MLA',
+    'created_by_id'              => $mla['id'],
     'work_code'                  => $workCode,
     'work_title'                 => $workTitle,
     'department_id'              => $departmentId,
