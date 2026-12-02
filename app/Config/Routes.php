@@ -1014,8 +1014,20 @@ $routes->group('api/opposition-leader', ['filter' => 'oppToken'], function ($rou
 
     $routes->post(
     'development-work/upload-images',
-    'Api\OppositionLeader\DevelopmentWorks::uploadImages'
-);
+    'Api\OppositionLeader\DevelopmentWorks::uploadImages');
+
+    $routes->post(
+    'complaints/add',
+    'Api\OppositionLeader\Complaints::addComplaint');
+
+    $routes->get(
+    'complaints/list',
+    'Api\OppositionLeader\Complaints::complaintList');
+
+    $routes->post(
+    'complaints/upload-image/(:segment)/(:segment)/(:segment)',
+    'Api\OppositionLeader\Complaints::uploadComplaintImage/$1/$2/$3');
+
 });
 
 // =====================================================

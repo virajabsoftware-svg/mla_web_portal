@@ -28,6 +28,8 @@ class ComplaintModel extends Model
         'voter_id',
         'latitude',
         'longitude',
+        'created_by_type',
+        'created_by_id',
     ];
 
     /**
@@ -325,6 +327,80 @@ $builder->join(
 );
 
     $builder->where('user_id', $userId);
+
+    if (!empty($status)) {
+    $builder->where('LOWER(complaints.status)', strtolower($status));
+}
+
+    if (!empty($search)) {
+
+    $builder->groupStart()
+
+        ->like('complaints.complaint_id', $search)
+        ->orLike('complaints.title', $search)
+        ->orLike('complaints.description', $search)
+        ->orLike('complaints.village', $search)
+        ->orLike('districts.district_name', $search)
+        ->orLike('constituencies.constituency_name', $search)
+
+    ->groupEnd();
+}
+
+    $builder->orderBy('complaints.created_at', 'DESC');
+
+    $builder->limit($limit, $offset);
+
+    return $builder->get()->getResultArray();
+}
+
+public function getComplaintListByLeader($leaderId, $limit, $offset, $status = '',$search='')
+{
+    $builder = $this->db->table($this->table);
+
+    $builder->select('
+        complaints.id,
+        complaints.complaint_id,
+        complaints.user_id,
+        complaints.voter_id,
+        complaints.district,
+        complaints.constituency,
+        districts.district_name,
+        constituencies.constituency_name,
+        complaints.village,
+        complaints.title,
+        complaints.description,
+        complaints.attachment,
+        complaints.location,
+        complaints.latitude,
+        complaints.longitude,
+        complaints.priority,
+        complaints.status,
+        complaints.mla,
+        complaints.created_at,
+        complaints.resolution_date
+    ');
+
+    $builder->join(
+    'districts',
+    'districts.id = complaints.district',
+    'left'
+);
+
+$builder->join(
+    'constituencies',
+    'constituencies.id = complaints.constituency',
+    'left'
+);
+
+    $builder->where(
+    'complaints.created_by_type',
+    'Opposition Leader'
+    );
+
+    $builder->where(
+        'complaints.created_by_id',
+        $leaderId
+    );
 
     if (!empty($status)) {
     $builder->where('LOWER(complaints.status)', strtolower($status));

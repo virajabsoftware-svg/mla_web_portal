@@ -49,7 +49,8 @@ class Complaints extends BaseController
             'complaint_id' => $complaintId,
             'user_id'      => $voter['id'],
             'voter_id'     => $voter['voter_id'],
-
+            'created_by_type' => 'Voter',
+            'created_by_id'   => $voter['id'],
             'title'        => $data['title'] ?? null,
             'description'  => $data['description'] ?? null,
             'location'     => $data['location'] ?? null,
